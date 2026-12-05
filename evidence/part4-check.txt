@@ -1,0 +1,84 @@
+
+PLAY [Baseline for every server] ***********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [bytown-db1-19]
+ok: [bytown-web1-19]
+ok: [bytown-web2-19]
+
+TASK [Record the seed in a file] ***********************************************
+ok: [bytown-db1-19]
+ok: [bytown-web2-19]
+ok: [bytown-web1-19]
+
+TASK [Install curl] ************************************************************
+ok: [bytown-web1-19]
+ok: [bytown-db1-19]
+ok: [bytown-web2-19]
+
+PLAY [Web servers] *************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [bytown-web1-19]
+ok: [bytown-web2-19]
+
+TASK [Install nginx] ***********************************************************
+ok: [bytown-web1-19]
+ok: [bytown-web2-19]
+
+TASK [Publish the home page from a template] ***********************************
+--- before: /var/www/html/index.html
++++ after: /home/hadi_safwan_araji/.ansible/tmp/ansible-local-53940nf7_twi/tmpexst8zl_/index.html.j2
+@@ -1,4 +1,4 @@
+ <h1>Bytown NetOps Web</h1>
+-<p>Site: ott-dc1</p>
++<p>Site: ott-dc2</p>
+ <p>Seed: 19</p>
+ <p>Served by: bytown-web1-19 (Debian 12.15)</p>
+
+changed: [bytown-web1-19]
+--- before: /var/www/html/index.html
++++ after: /home/hadi_safwan_araji/.ansible/tmp/ansible-local-53940nf7_twi/tmp9lmvdrg_/index.html.j2
+@@ -1,4 +1,4 @@
+ <h1>Bytown NetOps Web</h1>
+-<p>Site: ott-dc1</p>
++<p>Site: ott-dc2</p>
+ <p>Seed: 19</p>
+ <p>Served by: bytown-web2-19 (Debian 12.15)</p>
+
+changed: [bytown-web2-19]
+
+TASK [Make sure nginx is running] **********************************************
+ok: [bytown-web1-19]
+ok: [bytown-web2-19]
+
+TASK [Check that the page answers and shows the seed] **************************
+skipping: [bytown-web1-19]
+skipping: [bytown-web2-19]
+
+RUNNING HANDLER [Reload nginx] *************************************************
+skipping: [bytown-web1-19]
+skipping: [bytown-web2-19]
+
+PLAY [Database servers] ********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [bytown-db1-19]
+
+TASK [Install sqlite3] *********************************************************
+ok: [bytown-db1-19]
+
+TASK [Label the role of this server] *******************************************
+--- before: /etc/bytown-role (content)
++++ after: /etc/bytown-role (content)
+@@ -1 +1,2 @@
+ role=database site=ott-dc1
++role=database site=ott-dc2
+
+changed: [bytown-db1-19]
+
+PLAY RECAP *********************************************************************
+bytown-db1-19              : ok=6    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+bytown-web1-19             : ok=7    changed=1    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+bytown-web2-19             : ok=7    changed=1    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+
